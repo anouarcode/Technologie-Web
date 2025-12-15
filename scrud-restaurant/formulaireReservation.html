@@ -1,0 +1,73 @@
+<?php
+if ($idR != '') {
+    $action = "index.php?action={$cible}&idR={$idR}";
+} else {
+    $action = "index.php?action={$cible}";
+}
+
+if ($cible == "confirmer_modifier") {
+  $title = "<h2 class='section-title'>Modification de la réservation</h2>";
+} else {
+  $title = "<h2 class='section-title'>Nouvelle Réservation</h2>";
+}
+$selectedAttente = ($statut == 'en attente') ? 'selected="selected"' : '';
+$selectedConfirmee = ($statut == 'confirmée') ? 'selected="selected"' : '';
+$selectedAnnulee = ($statut == 'annulée') ? 'selected="selected"' : '';
+$corps = <<<EOT
+{$title}
+<form method="POST" action="{$action}" name="form_reservation">
+  <table>
+    <tr>
+      <td><label>Nom du client</label></td>
+      <td><input type="text" name="nomClient" value="{$nomClient}"></td>
+      <td class="w3-text-red">{$erreur["nomClient"]}</td>
+    </tr>
+    <tr>
+      <td><label>Téléphone</label></td>
+      <td><input type="text" name="phone" value="{$phone}"></td>
+      <td class="w3-text-red">{$erreur["phone"]}</td>
+    </tr>
+    <tr>
+      <td><label>Date de réservation</label></td>
+      <td><input type="text" name="dateReservation" placeholder="jj-mm-aaaa" value="{$dateReservation}"></td>
+      <td class="w3-text-red">{$erreur["dateReservation"]}</td>
+    </tr>
+
+    <tr>
+      <td><label>Heure</label></td>
+      <td><input type="text" name="heure" placeholder="hh:mm" value="{$heure}"></td>
+      <td class="w3-text-red">{$erreur["heure"]}</td>
+    </tr>
+
+    <tr>
+      <td><label>Nombre de personnes</label></td>
+      <td><input type="number" name="nbPersonnes" min="1" value="{$nbPersonnes}"></td>
+      <td class="w3-text-red">{$erreur["nbPersonnes"]}</td>
+    </tr>
+    <tr>
+      <td><label for="statut">Statut</label></td>
+      <td>
+        <select name="statut" id="statut" class="styled-select">
+          <option value="en attente" {$selectedAttente}>En attente</option>
+          <option value="confirmée" {$selectedConfirmee}>Confirmée</option>
+          <option value="annulée" {$selectedAnnulee}>Annulée</option>
+        </select>
+      </td>
+      <td class="w3-text-red">{$erreur["statut"]}</td>
+    </tr>
+    <tr>
+      <td><label>Allergies / Commentaire</label></td>
+      <td><textarea name="commentaire" rows="4" placeholder="Indiquez ici les allergies ou tout autre commentaire...">{$commentaire}</textarea></td>
+      <td class="w3-text-red">{$erreur["commentaire"]}</td>
+    </tr>
+
+    <tr>
+      <td><input type="submit" name="reservation_valider" value="Valider"></td>
+      <td><a href="index.php?action=afficher" class="btn btn-secondary">Annuler</a></td>
+      <td><input type="hidden" name="idR" value="{$idR}"></td>
+    </tr>
+  </table>
+</form>
+EOT;
+
+?>

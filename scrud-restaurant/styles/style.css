@@ -1,0 +1,762 @@
+
+:root {
+    --primary-color: #8B0000;         /* Rouge sombre principal */
+    --secondary-color: #f4e7e0;       /* Beige élégant */
+    --text-color: #1e1e1e;            /* Texte sombre */
+    --header-bg: #2e2e2e;             /* Fond d en-tête */
+    --accent-color: #ffe4d9;          /* Accent clair */
+    --light-gray: #e0e0e0;            /* Bordures / inputs */
+  }
+  body {
+      box-sizing: border-box;
+      font-family: 'Raleway', sans-serif;
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+  }
+  /*oeil*/
+  .eye {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 6px;
+  }
+  .value {
+      display: inline-block;
+      font-weight: bold;
+      color: var(--primary-color);
+  }
+  .eye ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 20px 0;
+  }
+  
+  .eye li {
+      padding: 6px 0;
+      border-bottom: 1px solid #ddd;
+      /*font-size: 1em;*/
+      color: #333;
+  }
+  
+  .eye li:last-child {
+      border-bottom: none;
+  }
+  /*fin oeil*/
+  .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-family: 'Raleway', sans-serif;
+      margin-bottom: 30px;
+  }
+  /* Style pour la barre de navigation */
+  .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 30px 0;
+      justify-content: center;
+  }
+  
+  .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 20px;
+      background-color: #f8f9fa;
+      color: #2c3e50;
+      text-decoration: none;
+      border-radius: 8px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .section-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      margin: 30px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #8B0000;
+      letter-spacing: 1px;
+      position: relative;
+    }
+    
+    
+  .nav-link:hover {
+      background-color: #8B0000;
+      color: white;
+      border-color: #8B0000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .nav-link img {
+      width: 18px;
+      height: 18px;
+      margin-right: 10px;
+      filter: grayscale(100%) opacity(0.8);
+      transition: all 0.3s ease;
+  }
+  
+  .nav-link:hover img {
+      filter: brightness(0) invert(1);
+  }
+  
+  /* Version mobile */
+  @media (max-width: 768px) {
+      .nav-links {
+          flex-direction: column;
+          gap: 10px;
+      }
+      
+      .nav-link {
+          justify-content: center;
+          padding: 12px;
+      }
+  }
+  
+  /* Style spécifique pour la boîte de confirmation */
+  .delete-title {
+      text-align: center;
+      color: var(--primary-color);
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 30px;
+      margin-top: 10px;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 10px;
+  }
+  /* Styles de base */
+  .reservation-detail {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      font-family: 'Raleway', sans-serif;
+      color: #333;
+  }
+  
+  /* Titre principal */
+  .reservation-detail h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #2a2a2a;
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eaeaea;
+  }
+  
+  /* Liste des détails */
+  .reservation-detail ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  }
+  
+  .reservation-detail li {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+      align-items: baseline;
+  }
+  
+  /* Labels et valeurs */
+  .reservation-detail .label {
+      font-family: 'Raleway', sans-serif;
+      font-weight: bold;
+      color: #555;
+      min-width: 180px;
+      flex-shrink: 0;
+      margin-right: 15px;
+  }
+  
+  .reservation-detail .value {
+      font-weight: 400;
+      color: #222;
+      flex-grow: 1;
+  }
+  
+  /* Formatage spécial pour le téléphone */
+  .reservation-detail .phone {
+      font-family: 'Raleway', monospace;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #2c3e50;
+  }
+  
+  /* Style pour les commentaires */
+  .reservation-detail .comment {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border-left: 3px solid #8B0000;
+      font-style: italic;
+      color: #555;
+      line-height: 1.5;
+  }
+  
+  /* Boutons d'action */
+  .action-buttons {
+      margin-top: 30px;
+      text-align: center;
+  }
+  
+  .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      margin: 0 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      min-width: 120px;
+  }
+  /* Style pour la section À Propos */
+  .erreurSql {
+    text-align: center;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-family: 'Raleway', sans-serif;
+      line-height: 1.6;
+      font-size: 1.8em;
+      color: #f00000;
+  }
+  .aboutme {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-family: 'Raleway', sans-serif;
+      line-height: 1.6;
+      color: #333;
+  }
+  
+  /* Conservation du h2 existant  */
+  
+  .aboutme p {
+      margin: 15px 0;
+      padding: 8px 0;
+      font-size: 1.05rem;
+      color: #444;
+      border-bottom: 1px dashed #eee;
+  }
+  
+  .aboutme strong {
+      color: #8B0000;
+      font-weight: 500;
+      min-width: 140px;
+      display: inline-block;
+  }
+  
+  .aboutme ul {
+      margin: 25px 0;
+      padding-left: 0;
+      list-style-type: none;
+  }
+  
+  .aboutme li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      margin-bottom: 5px;
+  }
+  
+  .aboutme li:before {
+      content: "→";
+      color: #8B0000;
+      position: absolute;
+      left: 0;
+  }
+  
+  .btn-primary {
+      background: #3498db;
+      color: white;
+      border: 1px solid #2980b9;
+  }
+  
+  .btn-primary:hover {
+      background: #2980b9;
+      transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+      background: #f8f9fa;
+      color: #555;
+      border: 1px solid #ddd;
+  }
+  
+  .btn-secondary:hover {
+      background: #e9ecef;
+      border-color: #ccc;
+  }
+  
+  /* Style pour la liste déroulante */
+  select.styled-select {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px;
+      color: var(--text-color);
+      font-size: 1em;
+      font-family: 'Raleway', sans-serif;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M0%200l5%206%205-6z'%20fill%3D'%238B0000'%20/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 10px 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+  
+  select.styled-select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+  }
+  input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--light-gray);
+      color: var(--text-color);
+      font-size: 1em;
+      border-radius: 6px;
+      transition: all 0.3s;
+  }
+  textarea[name="commentaireAllergies"] {
+      width: 100%;
+      padding: 12px 15px;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--light-gray);
+      color: var(--text-color);
+      font-size: 1em;
+      border-radius: 6px;
+      resize: vertical; 
+      transition: all 0.3s;
+      margin-bottom: 20px;
+  }
+  input[type="submit"][name="reservation_valider"] {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1em;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+  }
+  
+  input[type="submit"][name="reservation_valider"]:hover {
+      background-color: #a70000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(139, 0, 0, 0.3);
+  }
+  
+  input[type="submit"][name="reservation_valider"]:focus {
+      outline: none;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(139, 0, 0, 0.3);
+  }
+  
+  input[type="submit"][name="reservation_valider"]:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 5px rgba(139, 0, 0, 0.3);
+  }
+  
+  textarea[name="commentaireAllergies"]:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+  }
+  
+  
+  input[type="text"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+  }
+  
+  input[name="nbPersonnes"] {
+      width: auto;
+      max-width: 120px;
+      display: inline-block;
+      text-align: center;
+  }
+  .w3-text-red {
+     text-align: right;
+     padding-left: 40px;
+     color: #8B0000;
+  }
+  /* Style général */
+  
+  .icon {
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+  }
+  
+  .icon:hover {
+      transform: scale(1.2);
+  }
+  
+  /* Header */
+  header {
+      text-align: center;
+      background-color: var(--header-bg);
+      color: white;
+      padding: 30px 20px;
+      border-radius: 8px;
+  }
+  .statut {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95em;
+      text-transform: uppercase;
+      text-align: center;
+      display: inline-block;
+      min-width: 100px;
+  }
+  
+  /* Confirmée = Vert */
+  .statut.confirme {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+  }
+  
+  /* En attente = Jaune */
+  .statut.attente {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+  }
+  
+  /* Annulée = Rouge */
+  .statut.annulee {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+  }
+  
+  header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2em;
+      margin: 0;
+      color: var(--primary-color);
+  }
+  
+  header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      font-weight: 300;
+  }
+  
+  /* Séparateur */
+  hr {
+      border: 0;
+      height: 1px;
+      background-image: linear-gradient(to right, rgba(139, 0, 0, 0), rgba(139, 0, 0, 0.5), rgba(139, 0, 0, 0));
+      margin: 40px 0;
+  }
+  .grid-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #ccc;
+      align-items: center;
+      font-family: Arial, sans-serif;
+  }
+  
+  .item {
+      font-weight: bold;
+      background-color: #ffe4d9;
+      text-align: center;
+      padding: 2px 8px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      
+  }
+  
+  .grid-container span {
+      padding: 10px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+  }
+  
+  .grid-container span:last-child {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
+  }
+  
+  .grid-container a {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 16px;
+  }
+  div h1 {
+      text-align: center; /* pour centrer l'élément h1 */
+  }
+  .grid-container a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+  }
+  
+  /* Conteneur principal */
+  .Ycontainer {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 30px;
+  }
+  
+  /* Zone principale */
+  .Ymain {
+      flex: 1;
+      min-width: 300px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--primary-color);
+  }
+  
+  /* Sidebar */
+  .Ysidebar {
+      width: 300px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--primary-color);
+  }
+  
+  /* Liens de navigation */
+  .Ysidebar a {
+      color: var(--header-bg);
+      text-decoration: none;
+      font-size: 1.1em;
+      display: block;
+      margin: 15px 0;
+      transition: all 0.3s;
+      font-weight: 500;
+      padding: 10px 15px;
+      border-radius: 4px;
+  }
+  
+  .Ysidebar a:hover {
+      color: var(--primary-color);
+      background-color: var(--accent-color);
+      transform: translateX(5px);
+  }
+  
+  /* Formulaires */
+  form {
+      margin-top: 30px;
+  }
+  
+  label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--header-bg);
+      font-weight: 500;
+      font-size: 0.95em;
+  }
+  input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      background-color: var(--secondary-color);
+      border: 1px solid var(--light-gray);
+      color: var(--text-color);
+      font-size: 1em;
+      border-radius: 6px;
+      transition: all 0.3s;
+  }
+  textarea {
+    resize: horizontal; 
+    min-width: 200px; 
+    max-width: 600px; 
+    height: 120px; 
+    width: 100%;
+  }
+  input {
+    max-width: 350px;
+  }
+  input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+  }
+  
+  /* Bouton principal */
+  .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      font-size: 1em;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+  }
+  
+  .btn-primary:hover {
+      background-color: #a70000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+  }
+  
+  /* Subtils effets */
+  .Ysidebar, .Ymain {
+      transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .Ysidebar:hover, .Ymain:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  }
+  
+ 
+
+  /*  Grand écran - 1200px et moins */
+@media (max-width: 1200px) {
+    .Ysidebar {
+        width: 30%;
+    }
+
+    .Ycontent {
+        width: 70%;
+    }
+
+    header h1 {
+        font-size: 2.5em;
+    }
+}
+
+/*  Tablette - 992px et moins */
+@media (max-width: 992px) {
+    .Ycontainer {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .Ysidebar,
+    .Ycontent {
+        width: 100%;
+    }
+
+    .Ysidebar {
+        order: 2;
+        margin-top: 20px;
+    }
+
+    .Ycontent {
+        order: 1;
+    }
+
+    header h1 {
+        font-size: 2em;
+        text-align: center;
+    }
+}
+
+/*  petit laptop - 768px et moins */
+@media (max-width: 768px) {
+    .Ycontainer {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 15px;
+    }
+
+    .Ysidebar,
+    .Ycontent {
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+}
+
+/* Mobile - 480px et moins */
+@media (max-width: 480px) {
+    .Ycontainer {
+        padding: 0 10px;
+    }
+
+    .Ysidebar {
+        display: none;
+    }
+
+    .Ycontent {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    nav a {
+        font-size: 1em;
+        padding: 8px;
+    }
+}
